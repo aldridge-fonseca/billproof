@@ -15,6 +15,7 @@ def test_extract_polls_and_normalizes_citations(tmp_path, monkeypatch):
     pdf = tmp_path / "bill.pdf"
     pdf.write_bytes(b"%PDF-1.4\n%fixture\n")
     monkeypatch.setattr(ndi, "resolve_pdf", lambda case_id, doc: pdf)
+    monkeypatch.setattr(ndi, "CACHE_DIR", tmp_path / "cache")
     seen = {"polls": 0}
 
     def handler(request: httpx.Request) -> httpx.Response:

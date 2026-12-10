@@ -32,7 +32,7 @@ from typing import Any, AsyncIterator, Literal
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from billproof.config import DATA_DIR, PKG_ROOT
+from billproof.config import DATA_DIR, PROJECT_ROOT
 
 router = APIRouter()
 
@@ -220,7 +220,7 @@ async def api_demo_cases():
     return {
         "schema_version": 1,
         "n": len(payload["cases"]),
-        "manifest_path": str(SHOWCASE_PATH.relative_to(PKG_ROOT)),
+        "manifest_path": str(SHOWCASE_PATH.relative_to(PROJECT_ROOT)),
         **payload,
     }
 
@@ -332,7 +332,7 @@ def _aggregate_metrics() -> dict:
     ]
     return {
         "schema_version": 1,
-        "metrics_dir": str(METRICS_DIR.relative_to(PKG_ROOT)),
+        "metrics_dir": str(METRICS_DIR.relative_to(PROJECT_ROOT)),
         "metrics_dir_present": METRICS_DIR.is_dir(),
         "n_metrics": len(metrics),
         "metrics": metrics,
