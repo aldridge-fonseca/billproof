@@ -9,7 +9,7 @@ from typing import Any
 
 import pypdfium2 as pdfium
 
-from billproof.config import CACHE_DIR, PKG_ROOT, SYN_DIR
+from billproof.config import CACHE_DIR, PROJECT_ROOT, SYN_DIR
 
 DOC_KINDS = ("bill", "eob", "denial", "plan")
 PAGES_DIR = CACHE_DIR / "pages"
@@ -31,7 +31,7 @@ def pdf_for(case_id: str, doc: str, case: Any = None) -> Path | None:
     if case is not None:
         for d in getattr(case, "docs", []) or []:
             if d.kind == doc:
-                p = PKG_ROOT / d.pdf
+                p = PROJECT_ROOT / d.pdf
                 if p.exists():
                     return p
     p = SYN_DIR / "pdf" / f"{case_id}_{doc}.pdf"

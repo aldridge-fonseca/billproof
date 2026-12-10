@@ -8,6 +8,8 @@ A fresh prior-auth model call needs `data/raw/criteria_gym/development.parquet`,
 
 Two commands rewrite [RESULTS.md](RESULTS.md) from recorded files. Running either one overwrites the wording on that page, including the note that the hard-bill system row receives code-computed facts and the Qwen row does not.
 
+Known data limitation: seven raw per-case JSONL files cited for some latency or cost medians are not committed (`data/command_center/what_decides.jsonl`, `data/runs/hard_test_billproof-system.jsonl`, `data/runs/hard_test_family_hybrid.jsonl`, `data/runs/hard_test_gpt_subset.jsonl`, and three `data/runs/ladder_hard_{anthropic__claude-haiku-5.5,google__gemini-3.5-flash-lite,openai__gpt-5.4-mini}.jsonl` files). The accuracy scores can be rescored from committed files, but rebuilding the hub without those raw files cannot reproduce every published latency or cost aggregate and may write `null` for them.
+
 - `PYTHONPATH=src .venv/bin/python scripts/g_build_results.py` takes no arguments. It rebuilds `data/metrics/all_benchmarks.json` and `docs/RESULTS.md`.
 - `PYTHONPATH=src .venv/bin/python scripts/qcombo.py` rescores Drex-then-model from recorded answers and then rebuilds the same two files. `PYTHONPATH=src .venv/bin/python scripts/qcombo.py --no-hub` writes the combo and dial files only.
 

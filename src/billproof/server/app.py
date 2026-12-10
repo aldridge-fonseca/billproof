@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Streamin
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from billproof.config import CACHE_DIR, PKG_ROOT, REAL_DIR, RUNS_DIR, STATIC_DIR, SYN_DIR, settings
+from billproof.config import CACHE_DIR, PROJECT_ROOT, REAL_DIR, RUNS_DIR, STATIC_DIR, SYN_DIR, settings
 from billproof.schema import Action, Case
 from billproof.server import pages as _pages
 from billproof.server import race as _race
@@ -113,7 +113,7 @@ app.add_middleware(NoCache)
 @lru_cache(maxsize=1)
 def _version() -> str:
     try:
-        with open(PKG_ROOT / "pyproject.toml", "rb") as f:
+        with open(PROJECT_ROOT / "pyproject.toml", "rb") as f:
             return tomllib.load(f)["project"]["version"]
     except Exception:
         return "0.1.0"

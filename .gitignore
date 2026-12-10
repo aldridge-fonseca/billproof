@@ -1,9 +1,22 @@
 # Local secrets and environments
 .env
-.venv
+.env.*
+!.env.example
+.venv/
 
 # Python and tool caches
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Packaging/build output
+build/
+dist/
+*.egg-info/
 
 # Generated output and downloads
 out/
@@ -15,5 +28,4 @@ data/raw/
 
 # private judging context (never commit)
 .judge/
-.pytest_cache/
 EXPLANATION.md

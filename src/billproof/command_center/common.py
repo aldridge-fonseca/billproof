@@ -11,15 +11,15 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-from billproof.config import DATA_DIR, PKG_ROOT
+from billproof.config import DATA_DIR, PROJECT_ROOT
 
 CC_DIR = DATA_DIR / "command_center"
 METRICS_DIR = DATA_DIR / "metrics"
-LOG_DIR = PKG_ROOT / "out" / "logs"
-LOCK_PATH = PKG_ROOT / "out" / "cc_spend.lock"
-DREX_LOCK_PATH = PKG_ROOT / "out" / "cc_drex.lock"
+LOG_DIR = PROJECT_ROOT / "out" / "logs"
+LOCK_PATH = PROJECT_ROOT / "out" / "cc_spend.lock"
+DREX_LOCK_PATH = PROJECT_ROOT / "out" / "cc_drex.lock"
 # Full per-case rows. gitignored with billproof/out/. Scripts regenerate it.
-QUEUE_PATH = PKG_ROOT / "out" / "command_center" / "queue.jsonl"
+QUEUE_PATH = PROJECT_ROOT / "out" / "command_center" / "queue.jsonl"
 # Committed stream file: case id, decision, colour, time, cost, correct.
 REPLAY_PATH = CC_DIR / "queue_replay.jsonl"
 GPT_PATH = CC_DIR / "queue_gpt.jsonl"
@@ -30,14 +30,14 @@ RULE_SUMMARY_PATH = CC_DIR / "rule_change_summary.json"
 DECIDE_PATH = CC_DIR / "what_decides.jsonl"
 DECIDE_SUMMARY_PATH = CC_DIR / "what_decides_summary.json"
 SPEND_PATH = CC_DIR / "spend.json"
-DOC_PATH = PKG_ROOT / "docs" / "COMMAND_CENTER.md"
+DOC_PATH = PROJECT_ROOT / "docs" / "COMMAND_CENTER.md"
 # Full-scale queue . Fact rows stay under out/, which is gitignored.
 # The committed replay is the compact file under data/command_center/.
-FULL_QUEUE_PATH = PKG_ROOT / "out" / "command_center" / "full_queue.jsonl"
-FACTS_PATH = PKG_ROOT / "out" / "command_center" / "facts.jsonl"
-NEW_CRITERION_PATH = PKG_ROOT / "out" / "command_center" / "new_criteria.jsonl"
-FULL_SPEND_PATH = PKG_ROOT / "out" / "command_center" / "full_spend.json"
-FULL_LOCK_PATH = PKG_ROOT / "out" / "cc_full_spend.lock"
+FULL_QUEUE_PATH = PROJECT_ROOT / "out" / "command_center" / "full_queue.jsonl"
+FACTS_PATH = PROJECT_ROOT / "out" / "command_center" / "facts.jsonl"
+NEW_CRITERION_PATH = PROJECT_ROOT / "out" / "command_center" / "new_criteria.jsonl"
+FULL_SPEND_PATH = PROJECT_ROOT / "out" / "command_center" / "full_spend.json"
+FULL_LOCK_PATH = PROJECT_ROOT / "out" / "cc_full_spend.lock"
 POLICIES_PATH = CC_DIR / "policies.json"
 CASES_PATH = CC_DIR / "cases_index.jsonl"
 FULL_SUMMARY_PATH = CC_DIR / "full_summary.json"
