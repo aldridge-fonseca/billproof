@@ -60,9 +60,9 @@ from billproof.command_center.store import (
     publish,
     strong_ids,
 )
-from billproof.config import PKG_ROOT
+from billproof.config import PROJECT_ROOT
 
-PID_PATH = PKG_ROOT / "out" / "cc_scale.pid"
+PID_PATH = PROJECT_ROOT / "out" / "cc_scale.pid"
 
 
 def _fatal(exc: BaseException) -> bool:

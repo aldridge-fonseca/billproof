@@ -27,9 +27,9 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
-PKG_ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = PKG_ROOT / "data" / "raw"
-CMS_DIR = PKG_ROOT / "data" / "cms"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+CMS_DIR = PROJECT_ROOT / "data" / "cms"
 CATALOG = CMS_DIR / "catalog.json"
 
 UA = {"User-Agent": "billproof/0.1 (data fetch)"}

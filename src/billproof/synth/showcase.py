@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 
-from billproof.config import DATA_DIR, PKG_ROOT
+from billproof.config import DATA_DIR, PROJECT_ROOT
 from billproof.data import load_labels
 from billproof.decisions.questions import build_questions
 from billproof.decisions.verdicts import compute_verdict
@@ -297,9 +297,9 @@ def write_assets() -> dict:
     checked = validate_showcase()
     if not checked["ok"]:
         raise RuntimeError("manifest validation failed: " + "; ".join(checked["problems"]))
-    return {"manifest": str(MANIFEST_PATH.relative_to(PKG_ROOT)),
+    return {"manifest": str(MANIFEST_PATH.relative_to(PROJECT_ROOT)),
             "cases": [entry["source_case_id"] for entry in manifest["cases"]],
-            "pdf_dir": str(pdf_dir.relative_to(PKG_ROOT))}
+            "pdf_dir": str(pdf_dir.relative_to(PROJECT_ROOT))}
 
 
 def main() -> int:

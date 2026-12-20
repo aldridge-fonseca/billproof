@@ -31,7 +31,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from billproof.config import DATA_DIR, PKG_ROOT, SYN_DIR
+from billproof.config import DATA_DIR, PROJECT_ROOT, SYN_DIR
 from billproof.schema import Action, Case
 
 SHOWCASE_DIR = DATA_DIR / "showcase"
@@ -175,7 +175,7 @@ def validate_showcase() -> dict:
         if case.bill.patient_balance_cents != entry["billed_cents"]:
             problems.append(f"{label}: billed_cents does not match the bill's patient balance")
         for document in entry["documents"]:
-            pdf = PKG_ROOT / document.get("pdf", "")
+            pdf = PROJECT_ROOT / document.get("pdf", "")
             if not pdf.exists():
                 problems.append(f"{label}: missing document {document.get('pdf')!r}")
     return {"ok": not problems, "n": len(manifest["cases"]), "problems": problems}

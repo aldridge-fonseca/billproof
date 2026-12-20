@@ -21,7 +21,7 @@ from typing import Any
 
 import httpx
 
-from billproof.config import CACHE_DIR, PKG_ROOT, SYN_DIR, settings
+from billproof.config import CACHE_DIR, PROJECT_ROOT, SYN_DIR, settings
 from billproof.schema import Citation
 
 # Polygons in the docs are normalized 0–1. Values above 1 are page units
@@ -254,7 +254,7 @@ def resolve_pdf(case_id: str, doc: str) -> Path:
                 continue
             candidate = Path(ref.pdf)
             if not candidate.is_absolute():
-                candidate = PKG_ROOT / candidate
+                candidate = PROJECT_ROOT / candidate
             if candidate.is_file():
                 return candidate
     raise FileNotFoundError(f"no PDF for {case_id} {doc}")

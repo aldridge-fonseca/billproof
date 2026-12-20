@@ -362,14 +362,14 @@ def _doc_pdf(run: _DemoRun, doc: str) -> Path | None:
     """The packet PDF for one doc kind: the case's own DocRefs first (showcase
     cases may not be loadable through data.load_case), then the conventional path."""
     from billproof.adapters.ndi import resolve_pdf
-    from billproof.config import PKG_ROOT
+    from billproof.config import PROJECT_ROOT
 
     for ref in getattr(run.case, "docs", []) or []:
         if getattr(ref, "kind", None) != doc:
             continue
         candidate = Path(str(ref.pdf))
         if not candidate.is_absolute():
-            candidate = PKG_ROOT / candidate
+            candidate = PROJECT_ROOT / candidate
         if candidate.is_file():
             return candidate
     try:
@@ -379,7 +379,7 @@ def _doc_pdf(run: _DemoRun, doc: str) -> Path | None:
 
 
 def _stage_upload(run: _DemoRun, started: float) -> dict:
-    from billproof.config import PKG_ROOT
+    from billproof.config import PROJECT_ROOT
 
     documents: list[dict[str, Any]] = []
     for kind in _DOC_KINDS:
@@ -387,7 +387,7 @@ def _stage_upload(run: _DemoRun, started: float) -> dict:
         if pdf is None:
             continue
         try:
-            rel = str(pdf.resolve().relative_to(PKG_ROOT.resolve()))
+            rel = str(pdf.resolve().relative_to(PROJECT_ROOT.resolve()))
         except Exception:
             rel = str(pdf)
         documents.append(

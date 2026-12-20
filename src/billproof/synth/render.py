@@ -855,9 +855,9 @@ def _render_doc(case: Case, kind: DocKind, out: Path, payer_seed: str) -> _DocOu
 
 def _rel(out: Path) -> str:
     try:
-        from billproof.config import PKG_ROOT
+        from billproof.config import PROJECT_ROOT
 
-        return str(out.resolve().relative_to(PKG_ROOT))
+        return str(out.resolve().relative_to(PROJECT_ROOT))
     except Exception:
         return str(out)
 
