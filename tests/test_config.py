@@ -1,3 +1,7 @@
+import os
+import runpy
+from pathlib import Path
+
 from billproof.config import settings
 
 
@@ -13,3 +17,20 @@ def test_blank_optional_env_values_fall_back(monkeypatch):
         assert resolved.mock_mode == "auto"
     finally:
         settings.cache_clear()
+
+
+def test_only_project_env_is_loaded(tmp_path, monkeypatch):
+    project = tmp_path / "project"
+    config = project / "src" / "billproof" / "config.py"
+    config.parent.mkdir(parents=True)
+    source = Path(__file__).resolve().parents[1] / "src" / "billproof" / "config.py"
+    config.write_bytes(source.read_bytes())
+    (tmp_path / ".env").write_text("FRONTIER_MODEL=parent-model\n")
+    (project / ".env").write_text("DREX_MODEL=project-model\nMOCK_MODE=auto\n")
+    monkeypatch.setattr(os, "environ", {"MOCK_MODE": "1"})
+
+    resolved = runpy.run_path(str(config))["settings"]()
+
+    assert resolved.frontier_model == ""
+    assert resolved.drex_model == "project-model"
+    assert resolved.mock_mode == "1"

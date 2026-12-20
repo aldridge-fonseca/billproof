@@ -123,6 +123,7 @@ tests/               pytest suite
 - [Presentation PDF](docs/presentation/BillProof_Drexathon_2026.pdf)
 - [Presentation PPTX](docs/presentation/BillProof_Drexathon_2026.pptx)
 - [Slide images](docs/presentation/slides/)
+- [Archived offline walkthrough and original deck](docs/hackathon-submission.md#earlier-versions)
 
 ## Data and credits
 

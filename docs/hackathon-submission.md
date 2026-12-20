@@ -12,6 +12,13 @@ The project is now continued as post-hackathon work. The material in this direct
 
 The application has a dependency-free demo snapshot; see the Quick start section in [../README.md](../README.md). The README overview image shows the recorded demo interface.
 
+### Earlier versions
+
+The following files are pinned to the last revision before the cleanup. Use **Download raw file** on GitHub to save a local copy.
+
+- [Standalone HTML walkthrough](https://github.com/aldridge-fonseca/billproof/blob/b8991f888ca8d24ebcf90863684c5ec09ce1e64b/presentation/BillProof_offline_demo.html) — open the downloaded file in a browser and use the arrow keys to step through the screenshots. No server is needed.
+- [Original v2 PowerPoint](https://github.com/aldridge-fonseca/billproof/blob/b8991f888ca8d24ebcf90863684c5ec09ce1e64b/presentation/BillProof_Drexathon_2026_v2_original.pptx) — earlier version of the presentation linked above.
+
 ## Recorded benchmark claims
 
 The submission compared Drex and the BillProof system with Qwen3.8-Max on DeepInfra:
